@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Dog API Explorer</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>The Dog API Explorer</h1>
+      <p>Browse random dog images, search breeds, and filter pictures by breed.</p>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/breeds">View all breeds</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-panel">
+      <form action="/search" method="get" class="search-form">
+        <div>
+          <label for="breed">Choose breed:</label>
+          <select name="breed" id="breed">
+            <option value="">Random Dogs</option>
+            <% breeds.forEach((breed) => { %>
+              <option value="<%= breed.id %>" <%= selectedBreed && selectedBreed.id === breed.id ? 'selected' : '' %>><%= breed.name %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div>
+          <label for="q">Search breed:</label>
+          <input id="q" name="q" type="text" value="<%= searchQuery %>" placeholder="Search by name" />
+        </div>
+        <button type="submit">Filter</button>
+      </form>
+    </section>
+
+    <% if (selectedBreed) { %>
+      <section class="breed-summary">
+        <h2><%= selectedBreed.name %></h2>
+        <p><%= selectedBreed.temperament || 'No temperament info available.' %></p>
+        <p><strong>Origin:</strong> <%= selectedBreed.origin || 'Unknown' %></p>
+        <p><strong>Life span:</strong> <%= selectedBreed.life_span %></p>
+      </section>
+    <% } %>
+
+    <section class="images-grid">
+      <% images.forEach((image) => { %>
+        <article class="image-card">
+          <img src="<%= image.url %>" alt="Dog image" loading="lazy" />
+          <% if (image.breeds && image.breeds.length > 0) { %>
+            <div class="caption"><strong><%= image.breeds[0].name %></strong></div>
+          <% } %>
+        </article>
+      <% }) %>
+    </section>
+
+    <p class="hint">Want more? Use the breed filters or go to the breed list page for quick breed details.</p>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Data provided by <a href="https://api.thedogapi.com/" target="_blank" rel="noopener noreferrer">TheDogAPI</a></p>
+    </div>
+  </footer>
+</body>
+</html>

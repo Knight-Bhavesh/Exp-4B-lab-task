@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Dog Breeds</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Dog Breeds</h1>
+      <p>Search and browse dog breeds available from TheDogAPI.</p>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/breeds">View all breeds</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-panel">
+      <form action="/breeds" method="get" class="search-form">
+        <input id="q" name="q" type="text" value="<%= query %>" placeholder="Type a breed name" />
+        <button type="submit">Search breeds</button>
+      </form>
+    </section>
+
+    <section class="breed-list">
+      <% if (breeds.length === 0) { %>
+        <p>No breeds matched your search.</p>
+      <% } else { %>
+        <% breeds.forEach((breed) => { %>
+          <article class="breed-card">
+            <h2><%= breed.name %></h2>
+            <p><strong>Origin:</strong> <%= breed.origin || 'Unknown' %></p>
+            <p><strong>Temperament:</strong> <%= breed.temperament || 'Information not available' %></p>
+            <p><strong>Life span:</strong> <%= breed.life_span %></p>
+          </article>
+        <% }) %>
+      <% } %>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Data provided by <a href="https://api.thedogapi.com/" target="_blank" rel="noopener noreferrer">TheDogAPI</a></p>
+    </div>
+  </footer>
+</body>
+</html>
